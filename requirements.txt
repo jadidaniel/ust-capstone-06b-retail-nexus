@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+anthropic
+httpx
+streamlit
+duckdb
+pytest
+python-dotenv
+langgraph
+jsonschema
+pyyaml
+opentelemetry-api
+opentelemetry-sdk

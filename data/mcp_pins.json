@@ -1,0 +1,16 @@
+{
+  "_note": "Pinned MCP servers (control #15). Versions checked with `npm view <package> version` on 2026-12-12. @modelcontextprotocol/server-sqlite is NOT available on the npm registry any more, so it cannot be pinned: use another SQLite MCP server and pin it here before enabling it.",
+  "servers": {
+    "return_policies": {
+      "package": "@modelcontextprotocol/server-filesystem",
+      "version": "2.4.3",
+      "tool_description_sha256": {}
+    },
+    "retail_orders": {
+      "package": "@modelcontextprotocol/server-sqlite",
+      "version": null,
+      "status": "NOT_INSTALLABLE_ON_NPM",
+      "tool_description_sha256": {}
+    }
+  }
+}
