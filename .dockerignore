@@ -1,0 +1,8 @@
+.venv
+.git
+.env*
+__pycache__
+.pytest_cache
+tests
+deploy/certs
+data/hitl_queue.db

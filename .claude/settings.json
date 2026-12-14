@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__.*(refund|credit|discount|coupon).*|issue_refund",
+        "hooks": [{ "type": "command", "command": "python .claude/hooks/opa_refund_cap.py" }]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "mcp__.*",
+        "hooks": [{ "type": "command", "command": "python .claude/hooks/pii_scan.py" }]
+      }
+    ]
+  }
+}

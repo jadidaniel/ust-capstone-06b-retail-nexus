@@ -4,3 +4,7 @@ __pycache__/
 .pytest_cache/
 .env
 *.log
+data/hitl_queue.db
+data/*.wal
+.env.prod
+deploy/certs/

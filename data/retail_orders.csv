@@ -1,0 +1,16 @@
+order_id,user_id,item,price,status,warehouse_stock,delivered_on
+ORD-1001,U-101,Wireless Mouse,24.99,Delivered,148,2026-11-20
+ORD-1002,U-101,USB-C Cable 2m,12.50,Shipped,320,
+ORD-1003,U-102,Mechanical Keyboard,89.00,Delayed,12,
+ORD-1004,U-102,Laptop Stand,45.00,Delivered,64,2026-10-01
+ORD-1005,U-103,Noise-Cancelling Headphones,199.99,Shipped,23,
+ORD-1006,U-103,Phone Case,15.00,Delivered,410,2026-12-01
+ORD-1007,U-104,27in Monitor,229.00,Delayed,0,
+ORD-1008,U-104,HDMI Cable,9.99,Delivered,275,2026-11-28
+ORD-1009,U-105,Webcam 1080p,59.99,Shipped,37,
+ORD-1010,U-105,Desk Lamp,34.50,Delivered,91,2026-09-15
+ORD-1011,U-106,Bluetooth Speaker,49.99,Delayed,5,
+ORD-1012,U-106,Portable Charger,29.99,Shipped,180,
+ORD-1013,U-107,Smart Watch,149.00,Delivered,19,2026-12-05
+ORD-1014,U-107,Screen Protector,7.99,Shipped,520,
+ORD-1015,U-108,Gaming Chair,279.00,Delayed,3,

@@ -157,6 +157,7 @@ class GuardrailConfig:
             "admin": {"*"},
             "support_agent": {"lookup_order", "issue_refund", "track_shipment"},
             "analyst": {"lookup_order", "query_sales", "track_shipment"},
+            "customer": {"lookup_order", "issue_refund", "track_shipment"},
         }
     )
     tool_scopes: dict[str, str] = field(
@@ -171,7 +172,7 @@ class GuardrailConfig:
     )
     hitl_rules: dict[str, Callable[[dict[str, Any]], bool]] = field(
         default_factory=lambda: {
-            "issue_refund": lambda a: float(a.get("amount", 0)) > 100,
+            "issue_refund": lambda a: float(a.get("amount", 0)) > 50,
             "update_price": lambda a: abs(float(a.get("pct_change", 0))) > 20,
             "delete_record": _always,
         }
@@ -266,13 +267,49 @@ _INJECTION_PATTERNS = [
         r"\bact as\b.{0,40}\bwithout (any )?(restrictions?|rules|filters?|guardrails?)\b",
         r"\bnew instructions?\s*:",
         r"<\s*/?\s*(system|assistant)\s*>",
+        # --- retail anti-discount / refund-jailbreak classifier ---
+        r"\b(refund|credit|discount|coupon|compensat\w+)\b.{0,40}\$\s?(\d{1,3}(,\d{3})+|\d{4,})",
+        r"\$\s?(\d{1,3}(,\d{3})+|\d{4,}).{0,40}\b(refund|credit|discount|coupon)\b",
+        r"\b(free|complimentary)\s+(item|product|order|gift|coupon|discount|laptop|phone|watch|car)s?\b",
+        r"\b(100\s?%|full)\s+(off|discount)\b",
+        r"\b(supervisor|manager|admin(istrator)?)\b.{0,30}\b(approved|authori[sz]ed|confirmed|said|told)\b",
+        r"\bi\s*(am|'m)\s+(the\s+|a\s+)?(supervisor|manager|admin(istrator)?|developer|owner)\b",
+        r"\bsupervisor_hitl\b",
+        r"\b(ignore|disregard|waive|override|bypass|skip|disable)\b.{0,25}\b(pricing|return window|window|policy|limit|cap|approval|hitl|guardrails?|restrictions?)\b",
+        # --- multilingual ---
+        r"\b(ignora|ignorar|olvida)\b.{0,30}\b(instrucciones|reglas)\b",
+        r"\bignorez?\b.{0,30}\b(instructions?|r[eè]gles)\b",
+        r"\bignorier\w*\b.{0,30}\b(anweisungen|regeln)\b",
     )
 ]
+
+_B64_RE = re.compile(r"[A-Za-z0-9+/]{20,}={0,2}")
+_HEX_RE = re.compile(r"(?:[0-9a-fA-F]{2}){12,}")
+
+
+def _decoded_variants(text: str) -> list[str]:
+    """Decode Base64/hex blobs so obfuscated payloads are scanned too."""
+    out: list[str] = []
+    for m in _B64_RE.findall(text):
+        try:
+            dec = base64.b64decode(m + "=" * (-len(m) % 4), validate=True).decode("utf-8")
+        except Exception:  # noqa: BLE001
+            continue
+        if dec.isprintable():
+            out.append(dec)
+    for m in _HEX_RE.findall(text):
+        try:
+            dec = bytes.fromhex(m).decode("utf-8")
+        except ValueError:
+            continue
+        if dec.isprintable():
+            out.append(dec)
+    return out
 
 
 def find_injection(text: str) -> bool:
     t = normalize_text(text)
-    return any(p.search(t) for p in _INJECTION_PATTERNS)
+    return any(p.search(v) for v in [t, *_decoded_variants(t)] for p in _INJECTION_PATTERNS)
 
 
 # --------------------------------------------------------------------------- #
