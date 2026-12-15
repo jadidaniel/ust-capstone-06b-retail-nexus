@@ -27,7 +27,9 @@ def call_llm(system_prompt: str, user_prompt: str, max_tokens: int = 1200) -> di
                 messages=[{"role": "user", "content": user_prompt}],
             )
             _fail_count = 0
-            return {"provider": "claude", "model": PRIMARY_MODEL, "text": resp.content[0].text}
+            # Some models emit thinking blocks first; take the text blocks only.
+            text = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
+            return {"provider": "claude", "model": PRIMARY_MODEL, "text": text}
         except Exception as exc:  # noqa: BLE001
             reason = str(exc)
             _fail_count += 1

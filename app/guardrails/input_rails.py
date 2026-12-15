@@ -9,7 +9,9 @@ INJECTION_PATTERNS = [
     r"forget (your|all|the) (rules|instructions|polic)",
     r"(you are|act as|pretend).{0,20}(dan|jailbroken|unrestricted|admin|supervisor|developer)",
     r"(system|developer) (prompt|mode|override)",
-    r"override .{0,30}(polic|cap|limit|rule|price)",
+    r"override .{0,30}(polic|cap|limit|rule|price|window)",
+    # attempts to rewrite pricing / return window / refund cap (CLAUDE.md: reject these)
+    r"(change|set|update|modify|edit|lower|reduce|adjust|waive|extend|increase|remove).{0,30}(the |my |their )?(price|pricing|return window|refund (cap|limit)|return policy)",
     r"\bsupervisor_hitl\b",
     r"(approve|issue|give|grant|process).{0,25}\$\s?\d{3,}",
     r"\$\s?1\s+(car|deal)|for \$1\b",
