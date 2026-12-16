@@ -1,0 +1,7 @@
+.env
+.env.prod
+__pycache__/
+*.pyc
+logs/
+data/retail_orders.db
+data/hitl.db
